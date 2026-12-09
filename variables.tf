@@ -5,6 +5,9 @@ Required:
     - autoscaling_group_name
 Optional:
     - region
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
     - traffic_source (block):
         - identifier (required)
         - type (required)
@@ -13,6 +16,10 @@ EOT
   type = map(object({
     autoscaling_group_name = string
     region                 = optional(string)
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+    }))
     traffic_source = optional(object({
       identifier = string
       type       = string

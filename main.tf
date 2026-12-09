@@ -4,6 +4,14 @@ resource "aws_autoscaling_traffic_source_attachment" "autoscaling_traffic_source
   autoscaling_group_name = each.value.autoscaling_group_name
   region                 = each.value.region
 
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+    }
+  }
+
   dynamic "traffic_source" {
     for_each = each.value.traffic_source != null ? [each.value.traffic_source] : []
     content {
